@@ -1,17 +1,26 @@
 @charset "utf-8";
 /* CSS Document */
 
-/*genel ayarlaro*/
+@charset "utf-8";
+
+*{
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
 body{
 	background-color: #0d0d0d;
 	color: white;
 	font-family: Arial, Helvetica, sans-serif;
+	overflow-x: hidden;
 }
 
-/*navbar*/
+/* NAVBAR */
 .navbar{
 	background-color: rgba(0,0,0,0.7);
 	padding: 15px 0;
+	backdrop-filter: blur(10px);
 }
 
 .logo{
@@ -21,7 +30,7 @@ body{
 }
 
 .nav-link{
-	color: white;
+	color: white !important;
 	margin-left: 15px;
 	transition: 0.3s;
 }
@@ -30,65 +39,27 @@ body{
 	color: #00bfff !important;
 }
 
-/*Hero section*/
+/* HERO */
 .hero{
-	padding-top: 100px;
+	padding-top: 120px;
+	padding-bottom: 80px;
+	min-height: 100vh;
+	display: flex;
+	align-items: center;
 }
 
 .hero-text h1{
-	font-size: 55px;
+	font-size: clamp(34px, 6vw, 58px);
 	font-weight: bold;
 	margin-bottom: 20px;
+	line-height: 1.2;
 }
-
-/* MOBİL UYUMLULUK */
-@media(max-width:768px){
-
-    .hero-text{
-        text-align: center;
-    }
-
-    .hero-text h1{
-        font-size: 38px;
-    }
-
-    .hero-text p{
-        font-size: 16px;
-    }
-
-    .hero-image{
-        width: 100%;
-        margin-top: 40px;
-    }
-
-    .campaign-box{
-        text-align: center;
-    }
-
-    .campaign-box h2{
-        font-size: 32px;
-    }
-
-    .campaign-image{
-        width: 100%;
-        margin-top: 30px;
-    }
-
-    .footer{
-        text-align: center;
-    }
-
-    .social-icons{
-        margin-bottom: 30px;
-    }
-
-}
-
 
 .hero-text p{
 	font-size: 18px;
 	color: #cfcfcf;
 	margin-bottom: 30px;
+	line-height: 1.7;
 }
 
 .hero-btn{
@@ -97,37 +68,41 @@ body{
 	padding: 12px 30px;
 	border-radius: 30px;
 	transition: 0.3s;
+	border: none;
 }
 
 .hero-btn:hover{
 	background-color: white;
 	color: black;
+	transform: translateY(-3px);
 }
 
 .hero-image{
-	width: 450px;
+	width: 100%;
+	max-width: 450px;
 	border-radius: 20px;
 }
 
-
-
-/*ÜRÜNLER*/
+/* PRODUCTS */
 .products{
 	padding: 100px 0;
 }
 
+.section-title{
+	margin-bottom: 60px;
+}
+
 .section-title h2{
-	font-size: 40px;
+	font-size: clamp(30px, 5vw, 45px);
 	font-weight: bold;
-	margin-bottom: 10px;
+	margin-bottom: 15px;
 }
 
 .section-title p{
 	color: #bdbdbd;
-	margin-bottom: 50px;
+	font-size: 17px;
 }
 
-/*kart*/
 .product-card{
 	background-color: #1a1a1a;
 	padding: 20px;
@@ -143,21 +118,22 @@ body{
 }
 
 .product-card img{
+	width: 100%;
+	aspect-ratio: 1/1;
+	object-fit: cover;
 	border-radius: 15px;
 	margin-bottom: 20px;
-	height: 220px;
-	width: 100%;
-	object-fit: cover;
 }
 
 .product-card h3{
-	margin-bottom: 15px;
 	font-size: 24px;
+	margin-bottom: 15px;
 }
 
 .product-card p{
 	color: #cfcfcf;
 	margin-bottom: 20px;
+	line-height: 1.6;
 }
 
 .product-btn{
@@ -166,15 +142,16 @@ body{
 	border-radius: 30px;
 	padding: 10px 25px;
 	transition: 0.3s;
+	border: none;
 }
 
 .product-btn:hover{
-	background-color: white;
-	color: black;
+	background-color: #00bfff;
+	color: white;
+	transform: translateY(-2px);
 }
 
-
-/*KAMPANYA*/
+/* CAMPAIGN */
 .campaign{
 	padding-bottom: 100px;
 }
@@ -186,7 +163,7 @@ body{
 }
 
 .campaign-box h2{
-	font-size: 45px;
+	font-size: clamp(30px, 5vw, 48px);
 	font-weight: bold;
 	margin-bottom: 20px;
 }
@@ -194,29 +171,32 @@ body{
 .campaign-box p{
 	font-size: 18px;
 	margin-bottom: 30px;
+	line-height: 1.7;
 }
 
 .campaign-btn{
 	background-color: white;
 	color: black;
 	border-radius: 30px;
-	padding: 12px 30px ;
+	padding: 12px 30px;
 	font-weight: bold;
 	transition: 0.3s;
-	margin-bottom: 12px;
+	border: none;
 }
 
 .campaign-btn:hover{
 	background-color: black;
 	color: white;
+	transform: translateY(-2px);
 }
 
 .campaign-image{
-	width: 400px;
+	width: 100%;
+	max-width: 400px;
 	border-radius: 20px;
 }
 
-/*whatsapp*/
+/* WHATSAPP */
 .whatsapp-btn{
 	position: fixed;
 	right: 20px;
@@ -243,58 +223,117 @@ body{
 
 /* FOOTER */
 .footer{
-    background-color: #111;
-    padding: 70px 0 20px;
+	background-color: #111;
+	padding: 70px 0 20px;
 }
 
 .footer-logo{
-    color: #00bfff;
-    font-size: 32px;
-    font-weight: bold;
-    margin-bottom: 20px;
+	color: #00bfff;
+	font-size: 32px;
+	font-weight: bold;
+	margin-bottom: 20px;
 }
 
 .footer p{
-    color: #cfcfcf;
+	color: #cfcfcf;
+	line-height: 1.7;
 }
 
 .footer h4{
-    margin-bottom: 20px;
+	margin-bottom: 20px;
 }
 
 .footer-links{
-    list-style: none;
-    padding: 0;
+	list-style: none;
+	padding: 0;
 }
 
 .footer-links li{
-    margin-bottom: 10px;
+	margin-bottom: 10px;
 }
 
 .footer-links a{
-    color: #cfcfcf;
-    text-decoration: none;
-    transition: 0.3s;
+	color: #cfcfcf;
+	text-decoration: none;
+	transition: 0.3s;
 }
 
 .footer-links a:hover{
-    color: #00bfff;
+	color: #00bfff;
 }
 
 .social-icons a{
-    color: white;
-    font-size: 28px;
-    margin-right: 15px;
-    transition: 0.3s;
+	color: white;
+	font-size: 28px;
+	margin-right: 15px;
+	transition: 0.3s;
 }
 
 .social-icons a:hover{
-    color: #00bfff;
+	color: #00bfff;
 }
 
 .footer-bottom{
-    text-align: center;
-    margin-top: 20px;
+	text-align: center;
+	margin-top: 20px;
+}
+
+/* MOBIL */
+@media(max-width:768px){
+
+	.navbar{
+		padding: 10px 0;
+	}
+
+	.hero{
+		padding-top: 140px;
+		text-align: center;
+	}
+
+	.hero-text{
+		margin-bottom: 40px;
+	}
+
+	.hero-text p{
+		font-size: 16px;
+	}
+
+	.hero-image{
+		max-width: 320px;
+	}
+
+	.products{
+		padding: 80px 0;
+	}
+
+	.product-card{
+		padding: 18px;
+	}
+
+	.campaign-box{
+		padding: 30px;
+		text-align: center;
+	}
+
+	.campaign-image{
+		margin-top: 30px;
+		max-width: 300px;
+	}
+
+	.footer{
+		text-align: center;
+	}
+
+	.social-icons{
+		margin-bottom: 30px;
+	}
+
+	.whatsapp-btn{
+		width: 58px;
+		height: 58px;
+		font-size: 30px;
+	}
+
 }
 
 
